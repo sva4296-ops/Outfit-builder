@@ -584,6 +584,16 @@
     "@babel/helper-string-parser" "^7.29.20"
     "@babel/helper-validator-identifier" "^7.29.20"
 
+"@expo-google-fonts/bricolage-grotesque@^0.4.0":
+  version "0.4.2"
+  resolved "https://registry.yarnpkg.com/@expo-google-fonts/bricolage-grotesque/-/bricolage-grotesque-0.4.2.tgz#f70a53185dd6cd445c4b905071125365787f9d79"
+  integrity sha512-3GubQsba64icub09CnJJgpgMGjHKRfUuGNzeGZfX9TNLDJMiMXxt6FpeqkbRq5PuizFUHDBwKgsnRp4zxff4iA==
+
+"@expo-google-fonts/material-symbols@^0.4.1":
+  version "0.4.57"
+  resolved "https://registry.yarnpkg.com/@expo-google-fonts/material-symbols/-/material-symbols-0.4.57.tgz#19bddbe6ef5440fa3c4d58f8be64dd05bc2099fb"
+  integrity sha512-LMvHJBq8WUwSUOTJsO8Q18gJHnnY/IYwMgcNxMPZc6p3z2EhGOPKM1fBjwdz38Y6ce+Wgr6ZBLfTPGkqb5/sGw==
+
 "@expo/cli@^58.1.27":
   version "58.1.27"
   resolved "https://registry.yarnpkg.com/@expo/cli/-/cli-58.1.27.tgz#cb153007ebcda41676d8815b0c888f0c31602501"
@@ -1358,6 +1368,59 @@
   resolved "https://registry.yarnpkg.com/@sinclair/typebox/-/typebox-0.27.12.tgz#0cacd3cff047a32936b1ace47ea7c86eaab60a7f"
   integrity sha512-hhyNJ+nbR6ZR7pToHvllEFun9TL0sbL+tk/ON75lo+Xas054uez98qRbsuNt7MBCyZKK4+8Yli/OAGZhmfBZ/g==
 
+"@supabase/auth-js@2.121.0":
+  version "2.121.0"
+  resolved "https://registry.yarnpkg.com/@supabase/auth-js/-/auth-js-2.121.0.tgz#9e205c54cccf38aa102b743430a110ad95892150"
+  integrity sha512-NFOwPDrGJ+ojtTh2MAph3XRalBpwgCIg39owOxJL/MJGp0MN1SKO//J8N0XVmyA1rzc+xnKBM/NwW8RXdXG8Cw==
+  dependencies:
+    tslib "2.8.1"
+
+"@supabase/functions-js@2.121.0":
+  version "2.121.0"
+  resolved "https://registry.yarnpkg.com/@supabase/functions-js/-/functions-js-2.121.0.tgz#d1ae5a9f35a97cb9a54c2af70960073156f42493"
+  integrity sha512-IS8YaVHLm1CnWgkhc4qKPL5u1/MFTwpWoLviwEHci3vIBcu0k4pTAnTtHcoMEN+AziBdV+TKpAPxOrkU9ByZxA==
+  dependencies:
+    tslib "2.8.1"
+
+"@supabase/phoenix@0.4.5":
+  version "0.4.5"
+  resolved "https://registry.yarnpkg.com/@supabase/phoenix/-/phoenix-0.4.5.tgz#28f6a0dc020f53f171899b9c6021eecfe2a112d1"
+  integrity sha512-aAn9H9ovVyeApKy11OWOrrOGq8DV68yWeH4ud2lN9fzn4aO8Zb5GLL9m1pUg9nLqIcT+ZDfAcsZe0E/nqdv2lw==
+
+"@supabase/postgrest-js@2.121.0":
+  version "2.121.0"
+  resolved "https://registry.yarnpkg.com/@supabase/postgrest-js/-/postgrest-js-2.121.0.tgz#9e7a8dd3ed1fa31bf3a275ff452e6ab897da3fd8"
+  integrity sha512-g710VW5TFaohikX4W/+ZAdIJ8CmUVgcfgWWwPUSaOjHIylU4suQ47maYmVK4REVfVce4Js/jYAula/MEzqqX4g==
+  dependencies:
+    tslib "2.8.1"
+
+"@supabase/realtime-js@2.121.0":
+  version "2.121.0"
+  resolved "https://registry.yarnpkg.com/@supabase/realtime-js/-/realtime-js-2.121.0.tgz#b4d4a396a79e52aa21829c07d8393a60e9f45e13"
+  integrity sha512-gk1Aiil16xCysb78Ek7/jhHQgpHmjEFu0Hcjvox5r4AxP2OmceYIn4BxwiOre0MBjlpiu+A8ywFPSl4teFg58A==
+  dependencies:
+    "@supabase/phoenix" "0.4.5"
+    tslib "2.8.1"
+
+"@supabase/storage-js@2.121.0":
+  version "2.121.0"
+  resolved "https://registry.yarnpkg.com/@supabase/storage-js/-/storage-js-2.121.0.tgz#b3c7f1b6bfe8451fba58cd0288d75ab23030f14e"
+  integrity sha512-tMkwdlhazVsPlvvtFUmI9Xqa0nxAgaICGd0EvufpygNPZdU9JIVN4TL9VA5ZmABmrpOS7G7LZ2Xe9b0egT0mnw==
+  dependencies:
+    iceberg-js "^0.8.1"
+    tslib "2.8.1"
+
+"@supabase/supabase-js@^2.121.0":
+  version "2.121.0"
+  resolved "https://registry.yarnpkg.com/@supabase/supabase-js/-/supabase-js-2.121.0.tgz#2c2d520b9b28d37c10585bf160519e51a3726808"
+  integrity sha512-SvsOszZwEBWk3UFlt8uaRcrKjPVnL56rj3qTEVk7FpoB4neJfZac4cc9yKSpvSeYamtJUAL23nkedcfzjAZavQ==
+  dependencies:
+    "@supabase/auth-js" "2.121.0"
+    "@supabase/functions-js" "2.121.0"
+    "@supabase/postgrest-js" "2.121.0"
+    "@supabase/realtime-js" "2.121.0"
+    "@supabase/storage-js" "2.121.0"
+
 "@types/babel__core@^7.1.14":
   version "7.20.5"
   resolved "https://registry.yarnpkg.com/@types/babel__core/-/babel__core-7.20.5.tgz#3df15f27ba85319caa07ba08d0721889bb39c017"
@@ -1586,6 +1649,11 @@ asap@~2.0.6:
   version "2.0.6"
   resolved "https://registry.yarnpkg.com/asap/-/asap-2.0.6.tgz#e50347611d7e690943208bbdafebcbc2fb866d46"
   integrity sha512-BSHWgDSAiKs50o2Re8ppvp3seVHXSRM44cdSsT9FfNEUUZLOGWVCsiWaRPWM1Znn+mqZ1OfVZ3z3DWEzSp7hRA==
+
+await-lock@^2.2.2:
+  version "2.2.2"
+  resolved "https://registry.yarnpkg.com/await-lock/-/await-lock-2.2.2.tgz#a95a9b269bfd2f69d22b17a321686f551152bcef"
+  integrity sha512-aDczADvlvTGajTDjcjpJMqRkOF6Qdz3YbPZm/PyW6tKPkx2hlYBzxMhEywM/tU72HrVZjgl5VCdRuMlA7pZ8Gw==
 
 babel-plugin-polyfill-corejs2@^0.4.14:
   version "0.4.17"
@@ -2116,6 +2184,11 @@ expo-constants@~58.0.16:
     "@expo/env" "~2.6.0"
     "@expo/require-utils" "^58.0.6"
 
+expo-crypto@~58.0.9:
+  version "58.0.9"
+  resolved "https://registry.yarnpkg.com/expo-crypto/-/expo-crypto-58.0.9.tgz#09ed18ddd372c99d58fdf87b2275e247241b6b32"
+  integrity sha512-+3IFQfHZKpGBxdtKQuCGB24HfnL7ZPq1HAVTjlO5LXwu+cqt4dvgRIDrCs07HPMj+a+ZRQnVrKDbXoo1Yq+PxQ==
+
 expo-dev-client@~58.0.23:
   version "58.0.23"
   resolved "https://registry.yarnpkg.com/expo-dev-client/-/expo-dev-client-58.0.23.tgz#130809ecbe12ffdb552b9596b16b0682a03b76c7"
@@ -2162,6 +2235,25 @@ expo-glass-effect@^58.0.6:
   version "58.0.6"
   resolved "https://registry.yarnpkg.com/expo-glass-effect/-/expo-glass-effect-58.0.6.tgz#764486df99bf369c7f96726a8e00a77030c7922b"
   integrity sha512-2lkGh1LucDm9rG6jjXf1ZoqIqfsrVaSBYPyL5PT+MDmyZIp0iFxNb3kt6rxJRH8zsSoOvre2+yHoUbD/hxxAgg==
+
+expo-image-loader@~58.0.3:
+  version "58.0.3"
+  resolved "https://registry.yarnpkg.com/expo-image-loader/-/expo-image-loader-58.0.3.tgz#a67add1a5a6545429ebefb3a5dc76c185964ad1a"
+  integrity sha512-zlHudxC8OObyqCHmvdxJqURI7886KJ0cUJyn7R/a8FOD9fP837xKDN+u4SIt7XsSSVPNXzMd4Y7mN0pmup8NGA==
+
+expo-image-picker@~58.0.10:
+  version "58.0.10"
+  resolved "https://registry.yarnpkg.com/expo-image-picker/-/expo-image-picker-58.0.10.tgz#060fb7abef9d322439666e5c590684d77ed7677c"
+  integrity sha512-yqQC9UYMWSUxk6U0jaS1vE1w+b9Ru0FJmQ3KjUf9Q9oVg5xBxmg8+Ts+usazMAuPoskNIXJ++VZ+uK6br9yUGQ==
+  dependencies:
+    expo-image-loader "~58.0.3"
+
+expo-image@~58.0.19:
+  version "58.0.19"
+  resolved "https://registry.yarnpkg.com/expo-image/-/expo-image-58.0.19.tgz#377f2f75d630f44c785b32ade595255024e4203e"
+  integrity sha512-coIyqT5vv1wAcHnfqMyKeeyqj2vjGvVhihf5BTbcyf1sqLVU7tkCWyO+AA9ilmqCF0/1NkhevNLW/iu6bGaaVg==
+  dependencies:
+    sf-symbols-typescript "^2.2.0"
 
 expo-json-utils@~58.0.1:
   version "58.0.1"
@@ -2269,10 +2361,25 @@ expo-splash-screen@~58.0.16:
     "@expo/image-utils" "^0.12.7"
     xml2js "0.6.0"
 
+expo-sqlite@~58.0.20:
+  version "58.0.20"
+  resolved "https://registry.yarnpkg.com/expo-sqlite/-/expo-sqlite-58.0.20.tgz#a7b6534dadb3a7ce2b199f7ac9a94e099ffdc08a"
+  integrity sha512-78ERmsx81Ckxk+RWbjQp/01u0zdeFMZwwvOjDzcRZL3qp4kksD5cYMUzxk1czZZtiPo7e8NEfrl7weLNpwqvLQ==
+  dependencies:
+    await-lock "^2.2.2"
+
 expo-status-bar@^58.0.6, expo-status-bar@~58.0.6:
   version "58.0.6"
   resolved "https://registry.yarnpkg.com/expo-status-bar/-/expo-status-bar-58.0.6.tgz#120865dde6673c40fb95871f3e01590726a3074d"
   integrity sha512-gIIWZtPJlLmVBpsEfNxVZ+w0K0vahcVUxtqEt+JyaZ62hONFljnNVf4OCGUPu6dEaR+Tur9/EkkfYf+Gwynuag==
+
+expo-symbols@~58.0.5:
+  version "58.0.5"
+  resolved "https://registry.yarnpkg.com/expo-symbols/-/expo-symbols-58.0.5.tgz#f43d9624eddfec68299c323a6a32234a995e4b9c"
+  integrity sha512-6YKmDsd44hVcTBvhf0wsbqmwefDsVwYinY4fOKAISVGDSETSrOj0uroPyODxZjGX00Ms2z8XXgor1ElueNJNNw==
+  dependencies:
+    "@expo-google-fonts/material-symbols" "^0.4.1"
+    sf-symbols-typescript "^2.0.0"
 
 expo-system-ui@~58.0.7:
   version "58.0.7"
@@ -2286,6 +2393,11 @@ expo-updates-interface@~58.0.1:
   version "58.0.1"
   resolved "https://registry.yarnpkg.com/expo-updates-interface/-/expo-updates-interface-58.0.1.tgz#4ae8a38332e7f036ba45b3cb9ea865b5fd6552f2"
   integrity sha512-OF+3BtMXtUsXWDfpHVNus9yHpx7WjMwjxDfeeN9LQBYSq/UtYmNNHBSfzChYTuqljWFSOAHRfsDykV9EB73Wlg==
+
+expo-web-browser@~58.1.0:
+  version "58.1.0"
+  resolved "https://registry.yarnpkg.com/expo-web-browser/-/expo-web-browser-58.1.0.tgz#8241c9d0486858df5386c9cb45d5bd327f81731c"
+  integrity sha512-WNMMTyrXkKQt6Id7u4GnwrWO8UFw/cVl7oSUUwyo1X14lKdc7uE+1poW9VCuXzOog7QOjmQytBclWdeDW75K1A==
 
 expo@~58.1.5:
   version "58.1.5"
@@ -2497,6 +2609,11 @@ hosted-git-info@^7.0.0:
   dependencies:
     lru-cache "^10.0.1"
 
+html-parse-stringify@^4.0.1:
+  version "4.0.1"
+  resolved "https://registry.yarnpkg.com/html-parse-stringify/-/html-parse-stringify-4.0.1.tgz#7264be901df0fef8829eb04632191be0aa94f55e"
+  integrity sha512-0zHsZJrK7S3K2aucXWL6ycoYJ/iNtIcFHC/nYQgFklPtrv5LpJctIiSCroWZWeuoXvuyFdzp6KzjJQ+OT5MfFw==
+
 http-errors@~2.0.1:
   version "2.0.1"
   resolved "https://registry.yarnpkg.com/http-errors/-/http-errors-2.0.1.tgz#36d2f65bc909c8790018dd36fb4d93da6caae06b"
@@ -2515,6 +2632,16 @@ https-proxy-agent@^7.0.5:
   dependencies:
     agent-base "^7.1.2"
     debug "4"
+
+i18next@^27.2.17:
+  version "27.2.17"
+  resolved "https://registry.yarnpkg.com/i18next/-/i18next-27.2.17.tgz#30ab11c19cc73fa51ae3db540966a8cd0f5de960"
+  integrity sha512-VZAEDI25uGsPVmOAeYk8a29XSGmTrJEP83ajqUNXWO301xSAV7/tWMcobE3nkPnI74dZtyo+f7qBLxHCQJYF1w==
+
+iceberg-js@^0.8.1:
+  version "0.8.1"
+  resolved "https://registry.yarnpkg.com/iceberg-js/-/iceberg-js-0.8.1.tgz#47d893468293a010385e1c70123f29d0fc1d9912"
+  integrity sha512-1dhVQZXhcHje7798IVM+xoo/1ZdVfzOMIc8/rgVSijRK38EDqOJoGula9N/8ZI5RD8QTxNQtK/Gozpr+qUqRRA==
 
 ignore@^5.3.1:
   version "5.3.2"
@@ -3653,6 +3780,13 @@ react-freeze@^1.0.0:
   resolved "https://registry.yarnpkg.com/react-freeze/-/react-freeze-1.0.4.tgz#cbbea2762b0368b05cbe407ddc9d518c57c6f3ad"
   integrity sha512-r4F0Sec0BLxWicc7HEyo2x3/2icUTrRmDjaaRyzzn+7aDyFZliszMDOgLVwSnQnYENOlL1o569Ze2HZefk8clA==
 
+react-i18next@^18.0.5:
+  version "18.0.5"
+  resolved "https://registry.yarnpkg.com/react-i18next/-/react-i18next-18.0.5.tgz#381e95badf6841b12a57b1351661252e05a8c9f1"
+  integrity sha512-XS4NF9IjE5BbQuRrK5kmcr+p3INDvUhOJZTYnrDx6R36onK61f142x9e3b/OmnAaD8c99n61fKe7guovi8Tjmg==
+  dependencies:
+    html-parse-stringify "^4.0.1"
+
 react-is@^18.0.0:
   version "18.3.1"
   resolved "https://registry.yarnpkg.com/react-is/-/react-is-18.3.1.tgz#e83557dc12eae63a99e003a46388b1dcbb44db7e"
@@ -3987,7 +4121,7 @@ setprototypeof@~1.2.0:
   resolved "https://registry.yarnpkg.com/setprototypeof/-/setprototypeof-1.2.0.tgz#66c9a24a73f9fc28cbe66b09fed3d33dcaf1b424"
   integrity sha512-E5LDX7Wrp85Kil5bhZv46j8jOeboKq5JMmYM3gVGdGH8xFpPWXUMsNrlODCrkoxMEeNi/XZIwuRvY4XNwYMJpw==
 
-sf-symbols-typescript@^2.1.0:
+sf-symbols-typescript@^2.0.0, sf-symbols-typescript@^2.1.0, sf-symbols-typescript@^2.2.0:
   version "2.2.0"
   resolved "https://registry.yarnpkg.com/sf-symbols-typescript/-/sf-symbols-typescript-2.2.0.tgz#926d6e0715e3d8784cadf7658431e36581254208"
   integrity sha512-TPbeg0b7ylrswdGCji8FRGFAKuqbpQlLbL8SOle3j1iHSs5Ob5mhvMAxWN2UItOjgALAB5Zp3fmMfj8mbWvXKw==
@@ -4257,6 +4391,11 @@ ts-interface-checker@^0.1.9:
   version "0.1.13"
   resolved "https://registry.yarnpkg.com/ts-interface-checker/-/ts-interface-checker-0.1.13.tgz#784fd3d679722bc103b1b4b8030bcddb5db2a699"
   integrity sha512-Y/arvbn+rrz3JCKl9C4kVNfTfSm2/mEp5FSz5EsZSANGPSlQrpRI5M4PKF+mJnE52jOO90PnPSc3Ur3bTQw0gA==
+
+tslib@2.8.1:
+  version "2.8.1"
+  resolved "https://registry.yarnpkg.com/tslib/-/tslib-2.8.1.tgz#612efe4ed235d567e8aba5f2a5fab70280ade83f"
+  integrity sha512-oJFu94HQb+KVduSUQL7wnpmqnfmLsOA/nAh6b6EH0wCEoK0/mPeXU6c3wKDV83MkOuHPRHtSXKKU99IBazS/2w==
 
 type-fest@^0.21.3:
   version "0.21.3"

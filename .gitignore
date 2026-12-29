@@ -41,3 +41,10 @@ example
 # generated native folders
 /ios
 /android
+
+# local editor settings and builds
+.idea/
+*.apk
+*.aab
+*.ipa
+supabase/.temp/

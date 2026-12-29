@@ -2,9 +2,13 @@
   "extends": "expo/tsconfig.base",
   "compilerOptions": {
     "strict": true,
+    "allowImportingTsExtensions": true,
     "paths": {
       "@/*": [
         "./src/*"
+      ],
+      "@/modules/*": [
+        "./modules/*"
       ],
       "@/assets/*": [
         "./assets/*"

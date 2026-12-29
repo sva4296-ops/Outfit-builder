@@ -11,6 +11,14 @@
     "icon": "./assets/images/icon.png",
     "scheme": "outfitbuilder",
     "userInterfaceStyle": "automatic",
+    "locales": {
+      "ro": {
+        "ios": {
+          "NSCameraUsageDescription": "Outfit Builder folosește camera ca să îți fotografiezi hainele.",
+          "NSPhotoLibraryUsageDescription": "Outfit Builder folosește pozele pe care le alegi ca să îți adauge hainele."
+        }
+      }
+    },
     "ios": {
       "bundleIdentifier": "com.outfitbuilder.app",
       "deploymentTarget": "17.0"
@@ -18,10 +26,9 @@
     "android": {
       "package": "com.outfitbuilder.app",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#141414",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
-        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+        "monochromeImage": "./assets/images/android-icon-foreground.png"
       }
     },
     "plugins": [
@@ -29,12 +36,22 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#FFFFFF",
+          "backgroundColor": "#FAFAF7",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76,
+          "imageWidth": 140,
           "dark": {
-            "backgroundColor": "#0A0A0A"
+            "backgroundColor": "#0E0E0D",
+            "image": "./assets/images/splash-icon-dark.png"
           }
+        }
+      ],
+      "./modules/garment-cutout/app.plugin.js",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Outfit Builder uses the camera to photograph your clothes.",
+          "photosPermission": "Outfit Builder uses the photos you choose to add your clothes.",
+          "microphonePermission": false
         }
       ]
     ],
