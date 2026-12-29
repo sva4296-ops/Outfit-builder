@@ -5,18 +5,18 @@ import { GarmentArtwork } from '@/components/artwork';
 import { Choices } from '@/components/choices';
 import { SHAPES } from '@/data/garment-shapes';
 import { type Cut, CUTS, hasCuts } from '@/lib/cut';
-import type { Category, Kind, Sketch } from '@/lib/outfit';
+import type { Category, Garment, Kind, Sketch } from '@/lib/outfit';
 
 type KindChoiceProps = {
   category: Category;
-  photo: string;
+  image: Garment['image'];
   sketch: Sketch;
   kind: Kind | null;
   onChange: (kind: Kind) => void;
 };
 
 /** The kinds of a category, each as a drawing. */
-export function KindChoice({ category, photo, sketch, kind, onChange }: KindChoiceProps) {
+export function KindChoice({ category, image, sketch, kind, onChange }: KindChoiceProps) {
   const { t } = useTranslation();
   return (
     <View className="gap-3">
@@ -42,7 +42,7 @@ export function KindChoice({ category, photo, sketch, kind, onChange }: KindChoi
               onPress={() => onChange(id)}
               className={`w-28 items-center gap-2 rounded-2xl border p-2 ${isSelected ? 'border-ink' : 'border-line'}`}>
               <GarmentArtwork
-                garment={{ label, category, kind: id, sketch, image: { path: photo, width: 1, height: 1 } }}
+                garment={{ label, category, kind: id, sketch, image }}
                 style={{ width: 72, height: 88 }}
               />
               <Text

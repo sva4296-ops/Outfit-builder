@@ -10,6 +10,7 @@ import { SHAPES } from '@/data/garment-shapes';
 import {
   categoriesFor,
   type Category,
+  type Garment,
   type GarmentDetails,
   type Kind,
   type Pattern,
@@ -20,7 +21,8 @@ import {
   type Style,
   STYLES,
 } from '@/lib/outfit';
-import { useLogo } from '@/lib/photo-logo';
+import { photoUri } from '@/lib/photo-files';
+import { type LogoImage, useLogo } from '@/lib/photo-logo';
 import { usePhotoTraits } from '@/lib/photo-traits';
 import { useWardrobe } from '@/lib/wardrobe';
 
@@ -28,13 +30,14 @@ const toggle = <T,>(list: T[], value: T) =>
   list.includes(value) ? list.filter((other) => other !== value) : [...list, value];
 
 type ItemFormProps = {
-  initial?: GarmentDetails;
-  /** Uri of the cut out photo, absent for the drawn samples. */
+  initial?: Garment;
+  /** Uri of the cut out photo, or its path once stored. Absent for the drawn samples. */
   photo?: string;
   isDisabled?: boolean;
   /** Shown above the form, gets the drawing as chosen so far. It is null until there is one. */
   renderTop?: (drawing: ReactNode) => ReactNode;
-  onSave: (details: GarmentDetails) => void;
+  /** `colors` and `logo` are what was read from the photo. */
+  onSave: (details: GarmentDetails, colors: string[], logo: LogoImage | null) => void;
 };
 
 export function ItemForm({ initial, photo, isDisabled, renderTop, onSave }: ItemFormProps) {
@@ -47,13 +50,16 @@ export function ItemForm({ initial, photo, isDisabled, renderTop, onSave }: Item
   const [pattern, setPattern] = useState<Pattern>(initial?.pattern ?? 'plain');
   // Null until the user picks: a new garment then gets the best guess.
   const [chosenSketch, setChosenSketch] = useState<Sketch | null>(initial?.sketch ?? null);
-  const traits = usePhotoTraits(photo);
+  const traits = usePhotoTraits(photo && photoUri(photo));
   const { profile } = useWardrobe();
 
   const category = chosenCategory ?? traits?.category ?? undefined;
-  const colors = traits?.colors ?? [];
+  const colors = traits?.colors ?? initial?.colors ?? [];
   const sketch: Sketch = { ...chosenSketch, color: chosenSketch?.color ?? colors[0] ?? '#8E8E8B' };
-  const hasLogo = useLogo(photo, category) !== null;
+  const image = photo ? { path: photo, width: 1, height: 1 } : initial?.sketch ? initial.image : undefined;
+  const logo = useLogo({ category, sketch, image });
+  // The photo is not kept, so it has to be read before saving.
+  const isReading = traits === undefined || logo === undefined;
   const kinds = category ? SHAPES[category].map(({ id }) => id) : [];
   const guess = category === 'top' && traits?.isLongSleeved ? 'sweater' : (kinds[0] ?? null);
   // A kind chosen before the category changed no longer counts.
@@ -62,9 +68,9 @@ export function ItemForm({ initial, photo, isDisabled, renderTop, onSave }: Item
   return (
     <View className="gap-8">
       {renderTop?.(
-        photo && category ? (
+        image && category ? (
           <GarmentArtwork
-            garment={{ label: t('photo.drawing'), category, kind, sketch, image: { path: photo, width: 1, height: 1 } }}
+            garment={{ label: t('photo.drawing'), category, kind, sketch, image }}
             style={{ flex: 1 }}
           />
         ) : null,
@@ -75,14 +81,14 @@ export function ItemForm({ initial, photo, isDisabled, renderTop, onSave }: Item
         selected={category ? [category] : []}
         onPress={setCategory}
       />
-      {photo && category && (
+      {image && category && (
         <>
-          <KindChoice category={category} photo={photo} sketch={sketch} kind={kind} onChange={setKind} />
+          <KindChoice category={category} image={image} sketch={sketch} kind={kind} onChange={setKind} />
           <SketchChoice
             category={category}
             colors={colors}
             sketch={sketch}
-            hasLogo={hasLogo}
+            hasLogo={!!logo}
             onChange={setChosenSketch}
           />
         </>
@@ -119,11 +125,12 @@ export function ItemForm({ initial, photo, isDisabled, renderTop, onSave }: Item
       />
       <Button
         label={t('item.save')}
-        isDisabled={isDisabled || !category}
+        isDisabled={isDisabled || isReading || !category}
         onPress={() => {
           if (!category) return;
           const name = label.trim() || t(`category.${category}`);
-          onSave({ label: name, category, kind, styles, seasons, pattern, sketch: photo ? sketch : null });
+          const details = { label: name, category, kind, styles, seasons, pattern, sketch: image ? sketch : null };
+          onSave(details, colors, logo ?? null);
         }}
       />
     </View>

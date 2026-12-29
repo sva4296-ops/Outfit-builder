@@ -43,6 +43,7 @@ export const SHAPES: Record<Category, Shape[]> = {
   ],
   jacket: [
     { id: 'bomber', sample: 'black-bomber', main: '#29292B' },
+    { id: 'zip-jacket', sample: 'navy-jacket', main: '#2C3A4F' },
     { id: 'denim-jacket', sample: 'denim-jacket', main: '#5F7FA3' },
     { id: 'puffer', sample: 'olive-puffer', main: '#5C6147' },
     { id: 'blazer', sample: 'navy-blazer', main: '#2B3548' },

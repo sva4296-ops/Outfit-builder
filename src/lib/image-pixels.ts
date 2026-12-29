@@ -1,4 +1,4 @@
-import { AlphaType, ColorType, type SkImage, Skia } from '@shopify/react-native-skia';
+import { AlphaType, ColorType, FilterMode, MipmapMode, type SkImage, Skia } from '@shopify/react-native-skia';
 
 import type { Pixels } from '@/lib/color-cut';
 
@@ -17,7 +17,9 @@ export function readPixels(image: SkImage, maxSize: number): Pixels | null {
   const surface = Skia.Surface.Make(width, height);
   if (!surface) return null;
   const all = Skia.XYWHRect(0, 0, image.width(), image.height());
-  surface.getCanvas().drawImageRect(image, all, Skia.XYWHRect(0, 0, width, height), Skia.Paint());
+  const target = Skia.XYWHRect(0, 0, width, height);
+  // `drawImageRect` skips pixels when it shrinks, which leaves small logos ragged.
+  surface.getCanvas().drawImageRectOptions(image, all, target, FilterMode.Linear, MipmapMode.Linear);
   const data = surface.makeImageSnapshot().readPixels(0, 0, imageInfo({ width, height }));
   return data instanceof Uint8Array ? { data, width, height } : null;
 }

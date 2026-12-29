@@ -7,7 +7,6 @@ import { Button } from '@/components/button';
 import { ItemForm } from '@/components/item-form';
 import { FormScreen } from '@/components/screen';
 import { toggleGarment } from '@/lib/outfit';
-import { photoUri } from '@/lib/photo-files';
 import { useWardrobe } from '@/lib/wardrobe';
 
 export function EditItem({ id }: { id: string }) {
@@ -40,7 +39,8 @@ export function EditItem({ id }: { id: string }) {
       <Button label={t('item.tryOn')} onPress={tryOn} />
       <ItemForm
         initial={garment}
-        photo={'path' in garment.image ? photoUri(garment.image.path) : undefined}
+        // Clothes from before still have their photo.
+        photo={'path' in garment.image && !garment.sketch?.logo ? garment.image.path : undefined}
         onSave={(details) => {
           if (update(id, details)) router.back();
         }}

@@ -28,16 +28,18 @@ import {
 import {
   categoriesFor,
   type Category,
+  type Drawing,
   type Garment,
   type GarmentDetails,
   type Outfit,
   sortBackToFront,
   toggleGarment,
 } from '@/lib/outfit';
+import { discard, savePng } from '@/lib/cut-out';
 import { deletePhoto, storePhoto } from '@/lib/photo-files';
+import type { LogoImage } from '@/lib/photo-logo';
 import { en } from '@/locales/en';
 import { ro } from '@/locales/ro';
-import type { Cutout } from '@/modules/garment-cutout';
 
 type Wardrobe = {
   /** Null until the user has set up the mannequin. */
@@ -54,7 +56,8 @@ type Wardrobe = {
   loadSamples: (categories?: Category[]) => void;
   // These return whether the change was stored.
   setProfile: (profile: Profile) => boolean;
-  add: (details: GarmentDetails, cutout: Cutout, original?: string) => boolean;
+  /** Keeps the drawing and the logo, never the photo they come from. */
+  add: (details: GarmentDetails, colors: string[], logo: LogoImage | null) => boolean;
   update: (id: string, details: GarmentDetails) => boolean;
   remove: (garment: Garment) => boolean;
   wear: (outfit: Outfit) => void;
@@ -66,6 +69,9 @@ type Wardrobe = {
   noteSuggested: (outfit: Outfit) => void;
   clear: () => void;
 };
+
+// Clothes without a logo have no file, their sketch draws them.
+const NO_IMAGE: Drawing = { viewBox: '0 0 240 560', svg: '' };
 
 const WardrobeContext = createContext<Wardrobe | null>(null);
 
@@ -80,7 +86,7 @@ function openWardrobe(userId: string) {
 function withImage(stored: StoredGarment, t: TFunction): Garment[] {
   if (stored.image) return [{ ...stored, image: stored.image }];
   const sample = SAMPLE_GARMENTS.find(({ id }) => id === stored.id);
-  if (!sample) return [];
+  if (!sample) return stored.sketch ? [{ ...stored, image: NO_IMAGE }] : [];
   // Samples stored by earlier versions have no kind, styles, seasons and colors yet.
   const styles = stored.styles.length > 0 ? stored.styles : sample.styles;
   const seasons = stored.seasons.length > 0 ? stored.seasons : sample.seasons;
@@ -161,11 +167,14 @@ export function WardrobeProvider({ userId, children }: { userId: string; childre
         setAvatarOutfit(db, SAMPLE_SAVED_OUTFITS[0]);
       }),
     setProfile: (profile) => change(() => saveProfile(db, profile)),
-    add: (details, { uri, width, height, colors }, original) =>
+    add: ({ sketch, ...details }, colors, logo) =>
       change(() => {
-        const id = randomUUID();
-        if (original) storePhoto(original, `${id}-original`);
-        insertItem(db, { ...details, id, colors, image: { path: storePhoto(uri, id), width, height } }, Date.now());
+        const garment = { ...details, id: randomUUID(), colors };
+        if (!sketch || !logo) return insertItem(db, { ...garment, sketch, image: NO_IMAGE }, Date.now());
+        const uri = savePng(logo.image);
+        const image = { path: storePhoto(uri, garment.id), width: logo.image.width(), height: logo.image.height() };
+        discard(uri);
+        insertItem(db, { ...garment, sketch: { ...sketch, logo: logo.box }, image }, Date.now());
       }),
     update: (id, details) => change(() => updateItem(db, id, details)),
     remove: ({ id, image }) => {

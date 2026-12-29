@@ -42,13 +42,13 @@ export function SignIn() {
 
   return (
     <View className="flex-1 bg-paper">
-      <SafeAreaView edges={['bottom']} style={{ flex: 1 }}>
+      <SafeAreaView edges={['top', 'bottom']} style={{ flex: 1 }}>
         <View className="flex-1 px-5 pb-6">
           <View className="flex-1">
             {COAT && (
               <GarmentArtwork
                 garment={{ ...COAT, label: t('samples.grey-coat') }}
-                style={{ position: 'absolute', top: 24, bottom: 12, left: '26%', right: 0 }}
+                style={{ position: 'absolute', top: 12, bottom: 20, left: '26%', right: 0 }}
               />
             )}
           </View>

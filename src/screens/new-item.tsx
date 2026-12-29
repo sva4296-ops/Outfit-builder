@@ -2,12 +2,13 @@ import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 
 import { Button } from '@/components/button';
 import { ItemForm } from '@/components/item-form';
 import { FormScreen } from '@/components/screen';
-import { type CutResult, cutOutGarment } from '@/lib/cut-out';
+import { Skeleton } from '@/components/skeleton';
+import { type CutResult, cutOutGarment, discard } from '@/lib/cut-out';
 import { pickPhoto } from '@/lib/pick-photo';
 import { useWardrobe } from '@/lib/wardrobe';
 import { cutOut, MODEL_DOWNLOADING, NO_SUBJECT } from '@/modules/garment-cutout';
@@ -15,8 +16,7 @@ import { cutOut, MODEL_DOWNLOADING, NO_SUBJECT } from '@/modules/garment-cutout'
 async function process(photo: string, keepBackground: boolean): Promise<CutResult> {
   try {
     if (!keepBackground) return await cutOutGarment(photo);
-    const cutout = await cutOut(photo, true);
-    return { cutout, original: cutout.uri };
+    return { cutout: await cutOut(photo, true) };
   } catch (error) {
     return { errorCode: (error as { code?: string }).code ?? 'ERR_UNKNOWN' };
   }
@@ -38,11 +38,19 @@ export function NewItem({ photo }: { photo: string }) {
 
   useEffect(() => {
     let isCurrent = true;
-    process(request.photo, request.keepBackground).then((next) => isCurrent && setResult(next));
+    process(request.photo, request.keepBackground).then((next) => {
+      if (isCurrent) setResult(next);
+      else discard(next.cutout?.uri);
+    });
     return () => {
       isCurrent = false;
     };
   }, [request]);
+
+  // The photo and its cutout are only read, neither stays on the phone.
+  useEffect(() => () => discard(request.photo), [request.photo]);
+  const cutoutUri = cutout?.uri;
+  useEffect(() => () => discard(cutoutUri), [cutoutUri]);
 
   const start = (next: typeof request) => {
     setResult(undefined);
@@ -79,7 +87,7 @@ export function NewItem({ photo }: { photo: string }) {
                         {cutout ? t('photo.chooseWhat') : ''}
                       </Text>
                     ) : (
-                      <ActivityIndicator size="large" className="text-ink" />
+                      <Skeleton style={{ flex: 1 }} />
                     ))}
                 </View>
                 <Text accessibilityLiveRegion="polite" className="text-center font-regular text-sm text-muted">
@@ -115,8 +123,8 @@ export function NewItem({ photo }: { photo: string }) {
             )}
           </View>
         )}
-        onSave={(details) => {
-          if (cutout && add(details, cutout, result?.original)) router.back();
+        onSave={(details, colors, logo) => {
+          if (cutout && add(details, colors, logo)) router.back();
         }}
       />
     </FormScreen>

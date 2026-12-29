@@ -21,7 +21,7 @@ async function readTraits(uri: string): Promise<PhotoTraits | null> {
   return { colors: garmentColors(pixels).map(toHex), category: guessCategory(mask), isLongSleeved: hasLongSleeves(mask) };
 }
 
-/** Null until the photo is read, and when it cannot be. */
+/** Undefined until the photo is read, null when it cannot be. */
 export function usePhotoTraits(uri: string | undefined) {
   const [read, setRead] = useState<{ uri: string; traits: PhotoTraits | null }>();
 
@@ -36,5 +36,6 @@ export function usePhotoTraits(uri: string | undefined) {
     };
   }, [uri]);
 
-  return read?.uri === uri ? (read?.traits ?? null) : null;
+  if (!uri) return null;
+  return read?.uri === uri ? read.traits : undefined;
 }

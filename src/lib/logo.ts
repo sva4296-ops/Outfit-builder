@@ -6,6 +6,9 @@ import type { Category } from './outfit';
 /** A logo without the fabric around it, and its place on the drawn mannequin. */
 export type Logo = { pixels: Pixels; box: Box };
 
+/** shortcut: only clothes for the upper body. Add trousers and hats when missed. */
+export const canHaveLogo = (category: Category) => !['bottom', 'shorts', 'skirt', 'shoes', 'hat'].includes(category);
+
 // How far from the fabric's color a logo is. Folds and shine stay closer.
 const CONTRAST = 34;
 // The drawn collars end here.
@@ -80,10 +83,10 @@ function readMiddle(pixels: Pixels, category: Category) {
 
 /**
  * Finds the logo or print on the front of a cut out garment. Null for plain and patterned ones.
- * shortcut: only the largest one, and only on clothes for the upper body. Add trousers and hats when missed.
+ * shortcut: only the largest one, find more when missed.
  */
 export function findLogo(pixels: Pixels, category: Category): Logo | null {
-  if (['bottom', 'shorts', 'skirt', 'shoes', 'hat'].includes(category)) return null;
+  if (!canHaveLogo(category)) return null;
   const { data, width, height } = pixels;
   const rows = readMiddle(pixels, category);
   if (!rows) return null;

@@ -1,6 +1,7 @@
 import type { ro } from '@/locales/ro';
 
 import type { Sex } from './body';
+import type { Box } from './color-cut';
 import type { Cut } from './cut';
 
 export type Category =
@@ -32,9 +33,14 @@ export type Photo = { path: string; width: number; height: number };
 /** Finer than a category, such as a hoodie with a zip. SHAPES lists the kinds of each category. */
 export type Kind = keyof typeof ro.kinds;
 
-/** Shows the drawing of the garment's kind in this color instead of the photo. */
+/** The drawing of the garment's kind in this color, which is all that is kept of a photo. */
 export type Sketch = {
   color: string;
+  /**
+   * Where the logo sits on the drawn mannequin, the garment's image is then only the logo.
+   * Absent without one, and on clothes from before, whose image is still the cut out photo.
+   */
+  logo?: Box;
   /** Leaves out the logo found in the photo. */
   isLogoHidden?: boolean;
   /** Regular when absent. */

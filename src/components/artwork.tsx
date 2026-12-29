@@ -19,6 +19,7 @@ import { useTranslation } from 'react-i18next';
 import { type LayoutRectangle, type StyleProp, useColorScheme, View, type ViewStyle } from 'react-native';
 import { type SharedValue, useDerivedValue } from 'react-native-reanimated';
 
+import { Skeleton } from '@/components/skeleton';
 import { shownImage } from '@/data/garment-shapes';
 import { drawBody, SKIN_TONES } from '@/data/sample-garments';
 import { type BodyMetrics, CENTER, fitSvgToBody, fitToBody, getBodyMetrics, type Profile } from '@/lib/body';
@@ -178,8 +179,7 @@ type LogoLayerProps = {
 
 /** The logo from the garment's photo, at its place on the drawing. */
 function LogoLayer({ garment: { category, sketch, image }, body, transform }: LogoLayerProps) {
-  const uri = sketch && !sketch.isLogoHidden && 'path' in image ? photoUri(image.path) : undefined;
-  const logo = useLogo(uri, category);
+  const logo = useLogo(sketch && !sketch.isLogoHidden ? { category, sketch, image } : {});
   if (!logo) return null;
   const { left, top, width, height } = logo.box;
   const place = (x: number) => {
@@ -234,8 +234,9 @@ type GarmentArtworkProps = {
 
 export function GarmentArtwork({ garment, style }: GarmentArtworkProps) {
   const isDark = useColorScheme() === 'dark';
-  const { label } = garment;
+  const { label, category, sketch } = garment;
   const image = shownImage(garment);
+  const isLoading = useLogo(sketch && !sketch.isLogoHidden ? { category, sketch, image: garment.image } : {}) === undefined;
 
   if ('path' in image) {
     return (
@@ -250,6 +251,7 @@ export function GarmentArtwork({ garment, style }: GarmentArtworkProps) {
       </View>
     );
   }
+  if (isLoading) return <Skeleton style={style} />;
   const [x, y, width, height] = image.viewBox.split(' ').map(Number);
   return (
     <Artwork label={label} style={style}>
